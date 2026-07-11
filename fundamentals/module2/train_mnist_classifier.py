@@ -114,9 +114,9 @@ def main():
     save_path = Path(__file__).resolve().parent / "runs" / "mnist_classifier.pt"
     save_path.parent.mkdir(parents=True, exist_ok=True)
     torch.save({
-        "model_state_dict": trained_model.state_dict(),
-        "test_acc": test_acc,
-    }, save_path)
+    "model_state_dict": trained_model.state_dict(),
+    "test_acc": test_acc,
+}, save_path)
     print(f"Saved trained model to {save_path}")
 if __name__ == "__main__":
     main()
