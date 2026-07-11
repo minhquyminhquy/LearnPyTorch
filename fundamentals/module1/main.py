@@ -6,6 +6,12 @@ import numpy as np
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using {device}")
 
+"""
+Check device
+print(inputTensor.device)
+print(next(model.parameters()).device)
+"""
+
 def learnTensor():
     np_array = np.array([1,2,3])
     tensor_from_numpy = torch.from_numpy(np_array)
@@ -31,6 +37,7 @@ def main():
     # define loss func and optimizer
     loss_func = nn.MSELoss()
     optimizer = optim.SGD(model.parameters(), lr=0.01)
+    adam_optimizer = optim.Adam(model.parameters, lr = 0.001)
 
     # training
     for epoch in range(1000): # epoch = complete pass through entire dataset
