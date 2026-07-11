@@ -70,8 +70,8 @@ def evaluation(model, test_loader, device):
             total_predictions += batch_size
 
             _, predicted_indices = outputs.max(1)
-            corrected_precisions = predicted_indices.eq(targets)
-            num_correct_in_batch = corrected_precisions.sum().item()
+            corrected_predictions = predicted_indices.eq(targets)
+            num_correct_in_batch = corrected_predictions.sum().item()
             num_correct_predictions += num_correct_in_batch
 
     accuracy_percentage = (num_correct_predictions / total_predictions) * 100.0

@@ -21,7 +21,6 @@ def clearScreen():
     canvas.delete("all")
     print("[LOG]: Clear screen!")
 
-
 def canvas_to_tensor():
     x = canvas.winfo_rootx()
     y = canvas.winfo_rooty()
@@ -41,8 +40,6 @@ def inference():
         result = model(data)
         pred = result.argmax(dim=1).item()
     print(f"[LOG]: Predicted digit is {pred}!")
-
-
 
 root = tk.Tk()
 root.title("Single digit classifier!")
